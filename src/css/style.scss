@@ -221,18 +221,6 @@ td {
       display: block;
     }
   }
-
-  .thumb.doodle-thumbs {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    grid-template-rows: repeat(2, minmax(0, 1fr));
-    gap: 3px;
-
-    img {
-      min-height: 0;
-      border-radius: 2px;
-    }
-  }
 }
 
 // Inline-SVG icons (see icons.njk) and the icon buttons that wrap them. Icons

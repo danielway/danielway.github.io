@@ -22,7 +22,7 @@ eleventyNavigation:
   <div class="cards">
     {# Same source and ordering as the projects list, capped to the first four. #}
     {%- for item in collections.projectsOrdered | limit(4) -%}
-      {{ cards.projectCard(item, collections.doodles, "h3") }}
+      {{ cards.projectCard(item, "h3") }}
     {%- endfor -%}
   </div>
 </article>

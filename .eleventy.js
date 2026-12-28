@@ -19,7 +19,7 @@ module.exports = function (eleventyConfig) {
 
   eleventyConfig.addPlugin(eleventyNavigationPlugin);
 
-  // Projects (incl. the Doodles entry) ordered by an explicit `order` field —
+  // Projects ordered by an explicit `order` field —
   // deterministic and independent of dates. Lower numbers sort first.
   eleventyConfig.addCollection("projectsOrdered", (collectionApi) =>
     collectionApi

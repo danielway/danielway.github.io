@@ -23,7 +23,7 @@ article.projects {
     }
   }
 
-  // Projects list (and doodles gallery): cards as a bordered vertical list. The
+  // Projects list: cards as a bordered vertical list. The
   // card flex layout and thumbnail box are shared from style.scss; this adds the
   // list chrome and spacing.
   .cards {
@@ -51,95 +51,5 @@ article.projects {
         border-radius: 5px;
       }
     }
-  }
-
-  .doodle-tags {
-    margin: 0.3rem 0 0;
-    font-size: 0.75rem;
-    font-style: italic;
-  }
-}
-
-article.projects.doodles-gallery {
-  .lead {
-    margin: 0.4rem 0 1.6rem;
-    font-size: 0.9rem;
-    max-width: 46rem;
-  }
-}
-
-article.projects.doodle {
-  .doodle-embed {
-    margin: 1.2rem 0;
-
-    iframe {
-      width: 100%;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: #000;
-    }
-  }
-
-  details.prompt {
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    overflow: hidden;
-
-    summary {
-      cursor: pointer;
-      padding: 0.7rem 0.9rem;
-      list-style-position: inside;
-      background: var(--surface);
-
-      .label {
-        font-weight: bold;
-        margin-right: 0.5rem;
-      }
-
-      .preview {
-        display: -webkit-box;
-        -webkit-line-clamp: 2;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
-        margin-top: 0.4rem;
-        font-size: 0.85rem;
-        opacity: 0.75;
-      }
-    }
-
-    &[open] summary {
-      .preview {
-        display: none;
-      }
-    }
-
-    .badge {
-      display: inline-block;
-      margin-right: 0.3rem;
-      padding: 0.1rem 0.45rem;
-      border-radius: 999px;
-      font-size: 0.7rem;
-      background: var(--badge-bg);
-    }
-
-    .bubbles {
-      padding: 0.4rem 0.9rem 0.9rem;
-
-      .bubble {
-        margin: 0.6rem 0 0;
-        padding: 0.7rem 0.9rem;
-        border-radius: 8px;
-        border-left: 3px solid var(--rule);
-        background: var(--code-bg);
-        font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-        font-size: 0.85rem;
-        line-height: 1.5;
-        white-space: pre-wrap;
-      }
-    }
-  }
-
-  .commentary {
-    margin-top: 1.4rem;
   }
 }

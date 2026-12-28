@@ -1,16 +1,10 @@
-{% macro projectCard(item, doodles, heading="h2") -%}
+{% macro projectCard(item, heading="h2") -%}
 <div class="card">
   <div class="card-body">
     <{{ heading }}><a href="{{ item.url }}">{{ item.data.title }}</a></{{ heading }}>
     <p class="muted">{{ item.data.description | safe }}</p>
   </div>
-  {%- if item.url == "/projects/doodles/" %}
-    <div class="thumb doodle-thumbs">
-      {%- for d in doodles | reverse | limit(4) -%}
-        <img src="{{ d.data.image }}" alt="{{ d.data.title }}" loading="lazy"/>
-      {%- endfor -%}
-    </div>
-  {%- elif item.data.image %}
+  {%- if item.data.image %}
     <div class="thumb"><img src="{{ item.data.image }}" alt="" loading="lazy"/></div>
   {%- endif %}
 </div>

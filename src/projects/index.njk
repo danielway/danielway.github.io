@@ -10,7 +10,7 @@ eleventyNavigation:
   <h1>Projects</h1>
   <div class="cards">
     {%- for item in collections.projectsOrdered -%}
-      {{ cards.projectCard(item, collections.doodles) }}
+      {{ cards.projectCard(item) }}
     {%- endfor -%}
   </div>
 </article>

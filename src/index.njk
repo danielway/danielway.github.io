@@ -13,7 +13,7 @@ eleventyNavigation:
   <h1>Daniel Way</h1>
   <p class="title">Staff Software Engineer at Workiva</p>
   <p class="muted">
-    Life-long technologist with a passion for learning, teaching, and building. Experienced as a full-stack software
+    Lifelong technologist with a passion for learning, teaching, and building. Experienced as a full-stack software
     engineer working on a variety of customer-facing and backend systems.
   </p>
 </article>
@@ -22,7 +22,7 @@ eleventyNavigation:
   <div class="cards">
     {# Same source and ordering as the projects list, capped to the first four. #}
     {%- for item in collections.projectsOrdered | limit(4) -%}
-      {{ cards.projectCard(item, collections.doodles) }}
+      {{ cards.projectCard(item, collections.doodles, "h3") }}
     {%- endfor -%}
   </div>
 </article>

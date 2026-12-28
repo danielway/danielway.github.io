@@ -29,8 +29,10 @@
 
         <link rel="preload" href="/fonts/librebaskerville/LibreBaskerville-Regular-Latin.woff2" as="font" type="font/woff2" crossorigin>
         <link rel="stylesheet" href="/css/fonts.css"/>
-        <link rel="stylesheet" href="/css/style.css"/> {% set urlSegments = page.url.split("/") %}
-        {% set pageSegment = urlSegments[1] if urlSegments.length > 2 else "about" %} <link rel="stylesheet" href="/css/{{ pageSegment }}.css"/>
+        <link rel="stylesheet" href="/css/style.css"/>
+        <link rel="stylesheet" href="/css/navigation.css"/>
+        {% set pageSegment = page.url.split("/")[1] or "about" %}
+        <link rel="stylesheet" href="/css/{{ pageSegment }}.css"/>
         <link rel="icon" href="/images/favicon.ico" sizes="any">
         <link rel="icon" href="/images/favicon.svg" type="svg+xml">
         {% if page.url == "/" %}
@@ -55,16 +57,21 @@
         <header class="{{ "about" if page.url == "/" }}">
             <div class="name">
                 {% if page.url != "/" %}
-                    <span class="full">Daniel Way</span>
-                    <span class="initials">DW</span>
+                    <a href="/" aria-label="{{ metadata.author }} home">
+                        <span class="full">{{ metadata.author }}</span>
+                        <span class="initials">DW</span>
+                    </a>
                 {% endif %}
             </div>
             <nav aria-label="Primary">
                 <ul>
                     {% set navPages = collections.all | eleventyNavigation %}
                     {%- for entry in navPages %}
-                        <li {% if entry.url == page.url or (entry.url != "/" and entry.url in page.url) %} class="active" {% endif %}>
-                            <a href="{{ entry.url }}">{{ entry.title }}</a>
+                        <li>
+                            <a href="{{ entry.url }}"
+                               {%- if entry.url == page.url %} aria-current="page"
+                               {%- elif entry.url != "/" and entry.url in page.url %} aria-current="location"
+                               {%- endif %}>{{ entry.title }}</a>
                         </li>
                     {%- endfor %}
                 </ul>

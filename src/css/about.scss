@@ -3,6 +3,7 @@ article {
 }
 
 article.about {
+  display: flow-root;
   margin: 0;
 
   h1 {
@@ -56,56 +57,11 @@ article.about {
   }
 }
 
-article.writing {
-  table {
-    width: 100%;
-    border-collapse: collapse;
-
-    tr {
-      border-bottom: 1px solid var(--border);
-
-      td {
-        font-size: 0.9rem;
-        padding: 10px 0;
-
-        @media (max-width: 576px) {
-          display: block;
-
-          &:first-child {
-            padding-bottom: 0;
-            font-size: 0.8rem;
-          }
-
-          &:last-child {
-            padding-top: 0;
-          }
-        }
-
-        a {
-          text-decoration: none;
-
-          &:hover {
-            text-decoration: underline;
-          }
-        }
-
-        &:first-child {
-          margin-right: 20px;
-        }
-      }
-
-      &:last-child {
-        border-bottom: none;
-      }
-    }
-  }
-}
-
 // Home page: projects shown as boxed cards in a two-column grid. The card flex
 // layout and thumbnail sizing are shared (see style.scss); this only adds the
 // grid and the boxed chrome.
 article.projects {
-  h2 a {
+  > h2 a {
     color: inherit;
     text-decoration: none;
 
@@ -132,10 +88,13 @@ article.projects {
     background-color: var(--card-bg);
     transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
 
-    &:hover {
+    &:hover,
+    &:focus-within {
       border-color: var(--rule);
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-      transform: translateY(-1px);
+      @media (prefers-reduced-motion: no-preference) {
+        transform: translateY(-1px);
+      }
     }
 
     .card-body {

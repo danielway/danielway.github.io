@@ -15,16 +15,17 @@ nav {
       font-size: 0.8rem;
 
       a {
-        padding: 5px 10px;
+        display: inline-block;
+        padding: 8px clamp(4px, 1.6vw, 10px);
         text-decoration: none;
         color: var(--muted);
       }
 
-      &.active a {
+      a[aria-current] {
         font-weight: bold;
       }
 
-      &.active a,
+      a[aria-current],
       a:hover {
         color: var(--text);
       }

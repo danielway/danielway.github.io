@@ -1,5 +1,3 @@
-@import "navigation.css";
-
 // Single source of truth for the palette. Light values live in :root; the
 // dark-mode block below overrides them once, so individual rules can use
 // var(--token) without repeating a `@media (prefers-color-scheme: dark)` twin.
@@ -76,7 +74,7 @@ header {
   align-items: center;
 
   nav {
-    flex: 1;
+    flex: 1 0 auto;
     padding-top: 5px;
   }
 
@@ -120,6 +118,11 @@ header {
   }
 
   .name {
+    a {
+      display: inline-block;
+      text-decoration: none;
+    }
+
     padding-top: 5px;
     height: 35px;
 
@@ -182,13 +185,6 @@ td {
   color: var(--muted);
 }
 
-// Shared card internals, defined globally so the home page and the projects
-// list render thumbnails identically even though they load different page CSS
-// and arrange the cards differently (a boxed grid vs. a bordered list). Each
-// card is a flex row: a text body beside a fixed-aspect media box. The aspect
-// box is the key fix: it gives every thumbnail a defined height regardless of
-// how much text sits beside it, so large screenshots can't overflow and the
-// doodle mosaic can't collapse.
 .card {
   display: flex;
 
@@ -196,7 +192,8 @@ td {
     flex: 1 1 60%;
     min-width: 0;
 
-    h3 {
+    h2, h3 {
+      font-size: 1.17em;
       margin: 0;
 
       a {
@@ -225,25 +222,15 @@ td {
     }
   }
 
-  // The Doodles entry stands in for a whole collection, so its media box is a
-  // 2x2 mosaic of member thumbnails rather than a single screenshot. Explicit
-  // rows split whatever height the box has so the tiles fill it evenly. The
-  // images are replaced elements with `min-height: auto`, so the `1fr` tracks
-  // can blow out taller than the box; `align-content: center` keeps the overflow
-  // symmetric (equal crop top and bottom) instead of clipping only the bottom.
   .thumb.doodle-thumbs {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    grid-template-rows: 1fr 1fr;
-    align-content: center;
+    grid-template-rows: repeat(2, minmax(0, 1fr));
     gap: 3px;
 
     img {
+      min-height: 0;
       border-radius: 2px;
-    }
-
-    img:nth-child(n + 5) {
-      display: none;
     }
   }
 }

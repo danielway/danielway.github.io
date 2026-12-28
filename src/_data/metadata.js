@@ -5,7 +5,7 @@ module.exports = {
   url: "https://danieldway.com",
   title: "Daniel Way",
   description:
-    "Daniel Way is a Staff Software Engineer at Workiva, a life-long technologist with a passion for learning, teaching, and building.",
+    "Daniel Way is a Staff Software Engineer at Workiva, a lifelong technologist with a passion for learning, teaching, and building.",
   author: "Daniel Way",
   defaultImage: "/images/profile_photo.jpeg",
 };

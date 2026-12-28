@@ -3,6 +3,7 @@ layout: base.njk
 tags: projects
 order: 3
 title: Doodles
+description: Tiny single-file web toys reminiscent of the Flash games of old.
 ---
 
 <article class="projects doodles-gallery">
@@ -13,7 +14,7 @@ title: Doodles
   </div>
 
   <p class="lead">
-    Tiny single-file web toys reminiscent of the flash games of old. Each one is
+    {{ description }} Each one is
     self-contained, with no build step and no dependencies beyond a CDN, spun up from a prompt
     or two. Click in and play; the prompts that made each one are right there on the page.
   </p>
@@ -23,9 +24,9 @@ title: Doodles
     {%- for doodle in doodles -%}
       <div class="card">
         <div class="card-body">
-          <h3>
+          <h2>
             <a href="{{ doodle.url }}">{{ doodle.data.title }}</a>
-          </h3>
+          </h2>
           <p class="muted">{{ doodle.data.description | safe }}</p>
           <p class="doodle-tags muted">
             {{ doodle.data.tool }}{% if doodle.data.model %} · {{ doodle.data.model }}{% endif %}

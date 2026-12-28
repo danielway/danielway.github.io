@@ -4,7 +4,6 @@ order: 7
 createdDate: 2021-03-27
 updatedDate: 2026-04-13
 title: tty-interface
-image: /images/tty-interface.png
 description: A Rust library providing simple TTY-based user interface
   capabilities, including partial re-renders of multi-line terminal displays.
 githubRepo: danielway/tty-interface

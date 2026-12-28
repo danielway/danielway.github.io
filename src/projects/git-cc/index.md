@@ -7,12 +7,12 @@ title: git-cc
 image: /images/git-cc.png
 description:
   A Rust CLI for authoring Git commit messages that follow the
-  <a href="http://conventionalcommits.org">Conventional Commits</a> specification.
+  <a href="https://www.conventionalcommits.org/">Conventional Commits</a> specification.
 githubRepo: danielway/git-cc
 ---
 
 git-cc is a small Rust CLI for authoring Git commit messages that follow the
-<a href="http://conventionalcommits.org">Conventional Commits</a> specification.
+<a href="https://www.conventionalcommits.org/">Conventional Commits</a> specification.
 You install the `git-cc` binary on your `PATH`, and because Git picks up
 `git-`prefixed binaries as subcommands, it becomes invokable as `git cc`.
 
